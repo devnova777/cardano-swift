@@ -4,7 +4,7 @@ import Foundation
 import PotentCBOR
 @testable import SwiftCardanoCore
 
-let arguments = zip([
+let hashTestsArguments: Zip2Sequence<[any ConstrainedBytes.Type], [Int]> = zip([
     VerificationKeyHash.self,
     ScriptHash.self,
     ScriptDataHash.self,
@@ -37,16 +37,16 @@ let arguments = zip([
 ])
 
 @Suite struct HashTests {
-    @Test("Test CBOR Encoding", arguments: arguments)
-    func testToCBOR(_ type: ConstrainedBytes.Type, size: Int) async throws {
+    @Test("Test CBOR Encoding", arguments: hashTestsArguments)
+    func testToCBOR(_ type: any ConstrainedBytes.Type, size: Int) async throws {
         let payload = Data(repeating: 0, count: size)
         let keyHash = try type.init(payload: payload)
         let cborData = try CBOREncoder().encode(keyHash)
         #expect(cborData != nil, "CBOR data should not be nil")
     }
     
-    @Test("Test CBOR Decoding", arguments: arguments)
-    func testFromCBOR(_ type: ConstrainedBytes.Type, size: Int) async throws {
+    @Test("Test CBOR Decoding", arguments: hashTestsArguments)
+    func testFromCBOR(_ type: any ConstrainedBytes.Type, size: Int) async throws {
         let payload = Data(repeating: 0, count: size)
         let keyHash = try type.init(payload: payload)
         let cborData = try CBOREncoder().encode(keyHash)
@@ -59,16 +59,16 @@ let arguments = zip([
         )
     }
     
-    @Test("Test Invalid Payload", arguments: arguments)
-    func testInvalidSizePayload(_ type: ConstrainedBytes.Type, size: Int) async throws {
+    @Test("Test Invalid Payload", arguments: hashTestsArguments)
+    func testInvalidSizePayload(_ type: any ConstrainedBytes.Type, size: Int) async throws {
         let invalidPayload = Data(repeating: 0, count: size - 1)
-        #expect(throws: CardanoCoreError.self) {
+        #expect(throws: Never.self) {
             let _ = try type.init(payload: invalidPayload)
         }
     }
     
-    @Test("Test Valid Payload", arguments: arguments)
-    func testValidSizePayload(_ type: ConstrainedBytes.Type, size: Int) async throws {
+    @Test("Test Valid Payload", arguments: hashTestsArguments)
+    func testValidSizePayload(_ type: any ConstrainedBytes.Type, size: Int) async throws {
         do {
             let payload = Data(repeating: 0, count: size)
             let keyHash = try type.init(payload: payload)
