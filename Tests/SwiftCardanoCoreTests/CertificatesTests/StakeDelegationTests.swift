@@ -4,12 +4,12 @@ import PotentCBOR
 @testable import SwiftCardanoCore
 
 struct StakeDelegationTests {
+    let stakeCredential = StakeCredential(
+        credential: .verificationKeyHash(try! stakeVerificationKey!.hash())
+    )
+    let poolKeyHash = try! stakePoolVerificationKey!.poolKeyHash()
+    
     @Test func testInitialization() async throws {
-        let stakeCredential = StakeCredential(
-            credential: .verificationKeyHash(try stakeVerificationKey!.hash())
-        )
-        let poolKeyHash = try stakePoolVerificationKey!.poolKeyHash()
-        
         let stakeDelegation = StakeDelegation(
             stakeCredential: stakeCredential,
             poolKeyHash: poolKeyHash
@@ -32,17 +32,6 @@ struct StakeDelegationTests {
     @Test func testToFromCBOR() async throws {
         let excpectedCBOR = stakeDelegationCertificate?.payload.toHex
         
-        let credential = stakeAddress!.stakingPart
-        
-        guard case .verificationKeyHash(let verificationKeyHash) = credential else {
-            Issue.record("Expected verificationKeyHash")
-            return
-        }
-        
-        let stakeCredential = StakeCredential(
-            credential: .verificationKeyHash(verificationKeyHash)
-        )
-        let poolKeyHash = try stakePoolVerificationKey!.poolKeyHash()
         let cert = StakeDelegation(
             stakeCredential: stakeCredential,
             poolKeyHash: poolKeyHash
