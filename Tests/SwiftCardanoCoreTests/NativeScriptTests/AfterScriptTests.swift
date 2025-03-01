@@ -50,7 +50,7 @@ import PotentCBOR
     @Test func testSaveLoad() async throws {
         let tempDirURL = FileManager.default.temporaryDirectory
         let tempFileURL = tempDirURL.appendingPathComponent("after.json")
-        try? FileManager.default.removeItem(at: tempFileURL)
+        
         defer {
             try? FileManager.default.removeItem(at: tempFileURL)
         }
