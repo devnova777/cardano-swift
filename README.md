@@ -1,4 +1,4 @@
-![GitHub Workflow Status](https://github.com/Kingpin-Apps/swift-cardano-core/actions/workflows/swift.yml/badge.svg)
+![GitHub Workflow Status](https://github.com/devnova777/swift-cardano-core/actions/workflows/swift.yml/badge.svg)
 [![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FKingpin-Apps%2Fswift-cardano-core%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/Kingpin-Apps/swift-cardano-core)
 [![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FKingpin-Apps%2Fswift-cardano-core%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/Kingpin-Apps/swift-cardano-core)
 
@@ -341,14 +341,6 @@ do {
 } catch {
     print("Unexpected error: \(error)")
 }
-```
-
-### Testing
-
-SwiftCardanoCore includes comprehensive test coverage. To run tests:
-
-```bash
-swift test
 ```
 
 ### Compatibility
